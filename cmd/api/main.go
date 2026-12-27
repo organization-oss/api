@@ -5,7 +5,7 @@ import (
     "net/http"
     "os"
 
-    "github.com/organization-oss/database-api/internal/server"
+    "github.com/organization-oss/api/internal/server"
 )
 
 func main() {
@@ -13,6 +13,6 @@ func main() {
     if port == "" {
         port = "8080"
     }
-    log.Printf("database-api listening on :%s", port)
+    log.Printf("api listening on :%s", port)
     log.Fatal(http.ListenAndServe(":"+port, server.NewMux()))
 }

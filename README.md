@@ -1,4 +1,4 @@
-# database-api
+# api
 
 Shared state and event backend for games and tools. One service, two
 explicit backends: `/games/...` and `/tools/...`.

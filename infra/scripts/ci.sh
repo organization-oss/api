@@ -11,4 +11,4 @@ else
   echo "go toolchain unavailable; bootstrap validation only"
 fi
 for f in infra/scripts/*.sh; do bash -n "$f"; done
-echo "games-api checks ok"
+echo "api checks ok"

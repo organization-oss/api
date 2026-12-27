@@ -53,11 +53,11 @@ func NewMuxWithStore(store *Store) *http.ServeMux {
     mux.HandleFunc("GET /games", func(w http.ResponseWriter, r *http.Request) {
         writeJSON(w, http.StatusOK, map[string]any{"games": []string{}})
     })
-    mux.HandleFunc("GET /dashboards", func(w http.ResponseWriter, r *http.Request) {
-        writeJSON(w, http.StatusOK, map[string]any{"dashboards": []string{"lists"}})
+    mux.HandleFunc("GET /tools", func(w http.ResponseWriter, r *http.Request) {
+        writeJSON(w, http.StatusOK, map[string]any{"tools": []string{"lists"}})
     })
     registerScope(mux, "games", store)
-    registerScope(mux, "dashboards", store)
+    registerScope(mux, "tools", store)
     return mux
 }
 

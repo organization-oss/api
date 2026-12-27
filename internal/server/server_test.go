@@ -27,16 +27,16 @@ func TestHealthz(t *testing.T) {
 
 func TestDashboardTaskStateAndEvents(t *testing.T) {
     mux := NewMux()
-    rec := request(t, mux, http.MethodPut, "/dashboards/lists/tasks/cleaning", map[string]any{"state": map[string]any{"last_done": "2026-12-27"}})
+    rec := request(t, mux, http.MethodPut, "/tools/lists/tasks/cleaning", map[string]any{"state": map[string]any{"last_done": "2026-12-27"}})
     if rec.Code != http.StatusOK { t.Fatalf("put status = %d: %s", rec.Code, rec.Body.String()) }
-    rec = request(t, mux, http.MethodGet, "/dashboards/lists/tasks/cleaning", nil)
+    rec = request(t, mux, http.MethodGet, "/tools/lists/tasks/cleaning", nil)
     if rec.Code != http.StatusOK { t.Fatalf("get status = %d", rec.Code) }
     body := map[string]any{"kind": "completed", "occurred_at": "2026-12-27T18:00:00Z", "idempotency_key": "cleaning-2026-12-27"}
-    first := request(t, mux, http.MethodPost, "/dashboards/lists/tasks/cleaning/events", body)
+    first := request(t, mux, http.MethodPost, "/tools/lists/tasks/cleaning/events", body)
     if first.Code != http.StatusCreated { t.Fatalf("event status = %d: %s", first.Code, first.Body.String()) }
-    second := request(t, mux, http.MethodPost, "/dashboards/lists/tasks/cleaning/events", body)
+    second := request(t, mux, http.MethodPost, "/tools/lists/tasks/cleaning/events", body)
     if second.Code != http.StatusOK { t.Fatalf("idempotent event status = %d", second.Code) }
-    rec = request(t, mux, http.MethodGet, "/dashboards/lists/tasks/cleaning/events?kind=completed", nil)
+    rec = request(t, mux, http.MethodGet, "/tools/lists/tasks/cleaning/events?kind=completed", nil)
     if rec.Code != http.StatusOK { t.Fatalf("events status = %d", rec.Code) }
 }
 

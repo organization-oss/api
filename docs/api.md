@@ -6,7 +6,7 @@ domain backends with the same resource shape.
 ```text
 GET /healthz
 GET /games
-GET /dashboards
+GET /tools
 
 GET  /games/{game}/{collection}
 GET  /games/{game}/{collection}/{id}

@@ -1,4 +1,4 @@
--- Generic events and state store for games and dashboards.
+-- Generic events and state store for games and tools.
 CREATE TABLE IF NOT EXISTS states (
   scope TEXT NOT NULL CHECK (scope IN ('games', 'tools')),
   namespace TEXT NOT NULL,

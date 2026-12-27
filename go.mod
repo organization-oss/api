@@ -1,3 +1,3 @@
-module github.com/organization-oss/database-api
+module github.com/organization-oss/api
 
 go 1.23

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "name": "games-api",
+  "name": "database-api",
   "organization": "organization-oss",
   "layer": 2,
   "kind": "service",

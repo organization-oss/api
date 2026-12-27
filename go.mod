@@ -1,3 +1,3 @@
-module github.com/organization-oss/games-api
+module github.com/organization-oss/database-api
 
 go 1.23

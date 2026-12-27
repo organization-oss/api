@@ -1,15 +1,17 @@
-# games-api
+# database-api
 
-Shared backend for organization-oss games: player saves, scores, ratings, and
-leaderboard snapshots. Static game pages only talk to this API via fetch.
+Shared state and event backend for games and dashboards. One service, two
+explicit backends: `/games/...` and `/dashboards/...`.
 
 ## Layout
 
 | Path | Holds |
 | --- | --- |
 | `cmd/api/` | Go HTTP server entrypoint |
-| `internal/server/` | handlers and tests |
-| `migrations/` | SQL schema |
+| `internal/server/` | shared router, state/event handlers, tests |
+| `internal/games/` | reserved for game-specific validation |
+| `internal/dashboards/` | reserved for dashboard-specific validation |
+| `migrations/` | generic states/events SQL schema |
 | `docs/` | API notes, security, runbooks, task queue |
 
 ## Run locally
@@ -18,6 +20,3 @@ leaderboard snapshots. Static game pages only talk to this API via fetch.
 go test ./...
 go run ./cmd/api
 ```
-
-Docker Compose, Caddy rate-limit config, and ops scripts live in the central
-`docker` and `shell` repositories.

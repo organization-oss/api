@@ -1,6 +1,6 @@
 -- Generic events and state store for games and dashboards.
 CREATE TABLE IF NOT EXISTS states (
-  scope TEXT NOT NULL CHECK (scope IN ('games', 'dashboards')),
+  scope TEXT NOT NULL CHECK (scope IN ('games', 'tools')),
   namespace TEXT NOT NULL,
   collection TEXT NOT NULL,
   subject_id TEXT NOT NULL,
@@ -11,7 +11,7 @@ CREATE TABLE IF NOT EXISTS states (
 
 CREATE TABLE IF NOT EXISTS events (
   id BIGSERIAL PRIMARY KEY,
-  scope TEXT NOT NULL CHECK (scope IN ('games', 'dashboards')),
+  scope TEXT NOT NULL CHECK (scope IN ('games', 'tools')),
   namespace TEXT NOT NULL,
   collection TEXT NOT NULL,
   subject_id TEXT NOT NULL,

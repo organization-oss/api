@@ -14,18 +14,18 @@ PUT  /games/{game}/{collection}/{id}
 GET  /games/{game}/{collection}/{id}/events
 POST /games/{game}/{collection}/{id}/events
 
-GET  /dashboards/{dashboard}/{collection}
-GET  /dashboards/{dashboard}/{collection}/{id}
-PUT  /dashboards/{dashboard}/{collection}/{id}
-GET  /dashboards/{dashboard}/{collection}/{id}/events
-POST /dashboards/{dashboard}/{collection}/{id}/events
+GET  /tools/{dashboard}/{collection}
+GET  /tools/{dashboard}/{collection}/{id}
+PUT  /tools/{dashboard}/{collection}/{id}
+GET  /tools/{dashboard}/{collection}/{id}/events
+POST /tools/{dashboard}/{collection}/{id}/events
 ```
 
 Examples:
 
 ```text
-GET  /dashboards/lists/tasks/cleaning
-POST /dashboards/lists/tasks/cleaning/events
+GET  /tools/lists/tasks/cleaning
+POST /tools/lists/tasks/cleaning/events
      {"kind":"completed","occurred_at":"2026-12-27T18:00:00Z","idempotency_key":"cleaning-2026-12-27"}
 GET  /games/chess/players/me
 POST /games/chess/players/me/events

@@ -1,7 +1,7 @@
 # database-api
 
-Shared state and event backend for games and dashboards. One service, two
-explicit backends: `/games/...` and `/dashboards/...`.
+Shared state and event backend for games and tools. One service, two
+explicit backends: `/games/...` and `/tools/...`.
 
 ## Layout
 
@@ -10,7 +10,7 @@ explicit backends: `/games/...` and `/dashboards/...`.
 | `cmd/api/` | Go HTTP server entrypoint |
 | `internal/server/` | shared router, state/event handlers, tests |
 | `internal/games/` | reserved for game-specific validation |
-| `internal/dashboards/` | reserved for dashboard-specific validation |
+| `internal/tools/` | reserved for tool-specific validation |
 | `migrations/` | generic states/events SQL schema |
 | `docs/` | API notes, security, runbooks, task queue |
 
